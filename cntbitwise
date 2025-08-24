@@ -1,0 +1,39 @@
+//sample 1
+class Solution {
+    public int[] countBits(int n) {
+        int num[] =new int[n+1];
+        for(int i=0;i<=n;i++)
+        {
+            int temp=i;
+           int cnt=0;
+            while(temp!=0)
+            {
+                if((temp & 1)==1)
+                cnt++;
+                temp=temp>>1;
+            }
+            num[i] =cnt;
+
+        }
+        return num;
+    }
+}
+//sample2
+class Solution {
+    public int[] countBits(int n) {
+        int num[] =new int[n+1];
+        for(int i=0;i<=n;i++)
+        {
+           int temp=i;
+           int cnt=0;
+            while(temp!=0)
+            {
+                temp=temp&(temp-1);
+                cnt++;
+            }
+            num[i] =cnt;
+
+        }
+        return num;
+    }
+}

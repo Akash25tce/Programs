@@ -1,0 +1,36 @@
+//bruteforce
+class Solution {
+    public int findMin(int[] nums) {
+        int val=nums[0];
+        for(int i=0;i<nums.length-1;i++)
+        {
+            if(nums[i]>nums[i+1])
+            {
+            val=nums[i+1];
+            break;
+            }
+        }
+        return val;
+    }
+}
+//optimised
+class Solution {
+
+    public int findMin(int[] nums) {
+        int low=0,high=nums.length-1;
+        while(low<high)
+        {
+         int mid=(low+high)/2;
+         if(nums[mid]>nums[high])
+         {
+            low=mid+1;
+         }
+         else
+         {
+            high=mid;
+         }
+        }
+        return nums[low];
+    }
+}
+//but both run in 0ms and bruteforce is btr in memory space
